@@ -12,7 +12,8 @@ jobs:
           curl -fL -o mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/26.3-66.1.14/forge-26.3-66.1.14-mdk.zip
           unzip -q mdk.zip -d mdk
           rm -rf mdk/src
-          unzip -q mapicons-forge-26_3-source.zip 'src/*' -d mdk
+               ls -la
+          unzip -q "$(ls *.zip | grep -vx mdk.zip | head -n 1)" 'src/*' -d mdk
           cat >> mdk/build.gradle <<'EOF'
 
           base { archivesName = 'mapicons' }
